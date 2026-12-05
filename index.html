@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidature BAC</title>
+<link rel="icon" href="bac.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Formulaire de candidature BAC — Secours Parisien (GTA RP)
+   Bleu marine police, blanc, accents bleu et rouge du drapeau. Anton pour les titres, Fira Sans pour le texte.
+   Ordinateur : formulaire à gauche, aperçu collant à droite ; téléphone : titre, formulaire, aperçu. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a1222);--card:light-dark(#ffffff,#121c31);--ink:light-dark(#0f1a2e,#e7ecf5);--mute:light-dark(#5a677d,#9aa7bd);--line:light-dark(#d6dce6,#26324a);--navy:#0b1f3f;--blue:light-dark(#1b5fb0,#6aa6ef);--red:light-dark(#c8102e,#ff6b7d);--green:light-dark(#1f7a45,#5fd08f);--field:light-dark(#ffffff,#0d1628);--disc:light-dark(#f2f3f5,#1e1f22);--discink:light-dark(#2e3338,#dbdee1);--blurple:#5865f2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* En-tête */
+.top{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 26px;position:relative}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1b3d8f 33.3%,#fff 33.3%,#fff 66.6%,#c8102e 66.6%)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.top h1{font:400 clamp(34px,5vw,50px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.005em}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{width:clamp(64px,9vw,96px);height:auto;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+@media(max-width:600px){.brand{flex-direction:column;align-items:flex-start;gap:12px}}
+.top p{margin:6px 0 0;color:#b9cbe6;max-width:60ch}
+.rp{font-size:13px;color:#8fa5c7;margin-top:12px}
+.side-top{display:grid;gap:14px;justify-items:start}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500;font-size:15px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);font-size:14px}
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-decoration:none}
+.dl:hover{background:#e6edf8}
+.dl svg{width:18px;height:18px;flex:none}
+.dl small{font-weight:400;color:#5a677d}
+
+/* Formulaire */
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:18px}
+fieldset{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px 20px}
+legend{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.01em;padding:0 8px;margin-left:-8px;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px;margin-top:12px;align-content:start}
+.f>label,.lab{font-weight:600;font-size:15px}
+.req{color:var(--red)}
+.hint{font-size:13px;color:var(--mute)}
+input[type=text],input[type=date],select,textarea{font:16px "Fira Sans",sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input[readonly]{background:color-mix(in srgb,var(--line) 35%,var(--field));color:var(--mute)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.chip input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:1px;border-color:var(--blue)}
+.bad input,.bad select,.bad textarea,.bad .grid,.bad .chips{border-color:var(--red)}
+.err{color:var(--red);font-size:13px;font-weight:500;display:none}
+.bad .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:1.5px solid transparent;border-radius:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--field);font-size:15px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{font-size:13px;color:var(--mute);justify-self:end}
+.age{font-size:14px;color:var(--blue);font-weight:600;min-height:1.2em}
+.gridw{overflow-x:auto;margin-top:4px}
+.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:430px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.grid th,.grid td{padding:6px;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
+.grid tr:last-child td,.grid tr:last-child th{border-bottom:0}
+.grid thead th{background:color-mix(in srgb,var(--navy) 8%,var(--card));font-weight:600}
+.grid tbody th{text-align:left;font-weight:600;white-space:nowrap;padding-left:12px}
+.grid tbody th small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cell{position:relative;display:inline-grid;place-items:center;width:40px;height:40px}
+.cell input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cell i{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--field);display:block}
+.cell input:checked+i{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--field)}
+.cell input:focus-visible+i{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent)}
+.engage{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px}
+.engage input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,.btn{font:600 16px "Fira Sans",sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:disabled{opacity:.6;cursor:default}
+.go{background:var(--red);color:#fff}
+.go:not(:disabled):hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.saved{font-size:13px;color:var(--mute)}
+
+/* Connexion Discord */
+.dcard{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;border:1.5px solid color-mix(in srgb,var(--blurple) 50%,var(--line));background:var(--card);border-radius:14px;padding:16px 18px}
+.dcard.on{border-color:color-mix(in srgb,var(--green) 60%,var(--line))}
+.dava{width:44px;height:44px;border-radius:50%;flex:none;background:var(--line)}
+.dtxt{flex:1 1 260px;display:grid;gap:2px}
+.dtxt b{font-size:16px}
+.dact{display:flex;flex-wrap:wrap;gap:8px}
+.dbtn{background:var(--blurple);color:#fff}
+.dbtn:hover{filter:brightness(1.08)}
+.derr{flex-basis:100%;margin:0;color:var(--red);font-weight:500;font-size:14px}
+
+/* Aperçu et envoi */
+.side{position:sticky;top:18px;display:grid;gap:12px}
+@media(max-width:960px){.side{position:static}}
+.side h2{font:400 24px/1.05 Anton,Impact,sans-serif;margin:0}
+.disc{background:var(--disc);color:var(--discink);border-radius:14px;padding:16px 16px 14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1px solid var(--line)}
+.ava img{width:40px;height:40px;display:block;border-radius:50%}
+.who{font-weight:600;font-size:15px}.who small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
+.msg{font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:62vh;overflow:auto}
+.msg b{font-weight:700}
+.msg .empty{color:var(--mute)}
+.meter{font-size:13px;color:var(--mute)}
+.meter.over{color:var(--red);font-weight:600}
+.done{display:none;border:1.5px solid var(--blue);border-radius:14px;padding:14px 16px;background:var(--card)}
+.done.on{display:grid;gap:12px}
+.done.ok{border-color:var(--green)}
+.done p{margin:0}
+.done>div{display:grid;gap:10px}
+.okt{font:400 24px/1.1 Anton,Impact,sans-serif;color:var(--green)}
+.errt{color:var(--red);font-weight:600}
+.copy{background:var(--navy);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.dl2{background:var(--navy);color:#fff}
+.linkbtn{all:unset;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:600}
+#out{width:100%;min-height:90px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--field);color:var(--ink)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <div class="brand"><img src="bac.png" alt="Insigne de la BAC" width="96" height="96"><div>
+    <h1>Candidature à la BAC</h1>
+    <p>Secours Parisien · Brigade Anti-Criminalité de Paris. Remplis le formulaire&nbsp;: ta demande de formation se prépare au fur et à mesure.</p>
+    <div class="rp" id="rpline">Formulaire de jeu de rôle (GTA RP). Rien n’est envoyé automatiquement : tu copies ta demande dans ton ticket.</div>
+  </div></div>
+  <div class="side-top">
+    <ol class="steps" id="steps"><li><b>1</b>Remplis</li><li><b>2</b>Copie ta demande</li><li><b>3</b>Colle-la dans ton ticket</li></ol>
+    <a class="dl" href="guide-preparation-candidat-bac.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger le guide de préparation <small>PDF</small></a>
+  </div>
+</div></header>
+
+<main class="wrap">
+<form id="frm" novalidate>
+
+<div class="dcard" id="dcard" hidden>
+  <img class="dava" id="dava" alt="" width="44" height="44" hidden>
+  <div class="dtxt"><b id="dtitle">Connecte ton compte Discord</b><span class="hint" id="dsub">Ta demande partira directement dans le salon des candidatures. Le site lit seulement ton pseudo et vérifie que tu es membre du serveur.</span></div>
+  <div class="dact"><button type="button" class="dbtn" id="dlogin">Se connecter avec Discord</button><button type="button" class="ghost" id="dlogout" hidden>Se déconnecter</button></div>
+  <p class="derr" id="derr" role="alert" hidden></p>
+</div>
+
+<fieldset>
+  <legend>Ton personnage</legend>
+  <div class="row">
+    <div class="f" id="w-nom"><label for="nom">Nom et prénom <span class="req">*</span></label><input type="text" id="nom" maxlength="60" placeholder="Ex. : Jean Martin" autocomplete="off"><div class="err">Indique le nom de ton personnage.</div></div>
+    <div class="f" id="w-discord"><label for="discord">Pseudo Discord <span class="req">*</span></label><input type="text" id="discord" maxlength="40" placeholder="Ex. : jmartin" autocomplete="off"><div class="hint" id="dhint" hidden>Rempli par ta connexion Discord.</div><div class="err">Indique ton pseudo Discord.</div></div>
+  </div>
+  <div class="row">
+    <div class="f" id="w-grade"><label for="grade">Grade actuel <span class="req">*</span></label>
+      <select id="grade"><option value="">Choisir…</option><option>Gardien de la paix stagiaire</option><option>Gardien de la paix</option><option>Brigadier</option><option>Brigadier-chef</option><option>Major</option><option>Lieutenant</option><option>Capitaine</option><option>Commandant</option><option>Autre</option></select>
+      <div class="err">Choisis ton grade.</div></div>
+    <div class="f" id="w-unite"><label for="unite">Unité actuelle <span class="req">*</span></label><input type="text" id="unite" maxlength="50" placeholder="Ex. : Police-secours" autocomplete="off"><div class="err">Indique ton unité actuelle.</div></div>
+  </div>
+  <div class="row">
+    <div class="f"><label for="rio">Matricule (RIO RP)</label><input type="text" id="rio" maxlength="20" placeholder="Ex. : 104 527" autocomplete="off"></div>
+    <div class="f" id="w-entree"><label for="entree">Entrée dans la police du serveur <span class="req">*</span></label><input type="date" id="entree"><div class="age" id="age"></div><div class="err">Indique ta date d’entrée.</div></div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Ton expérience</legend>
+  <div class="f"><span class="lab">Formations déjà suivies</span>
+    <div class="chips" id="forms"></div></div>
+  <div class="f" id="w-exp"><label for="exp">Expérience et interventions marquantes <span class="req">*</span></label>
+    <textarea id="exp" maxlength="500" placeholder="Unités où tu as servi, interventions dont tu es fier, ce que tu as appris."></textarea>
+    <div class="count" id="c-exp"></div><div class="err">Décris ton expérience en quelques lignes.</div></div>
+</fieldset>
+
+<fieldset>
+  <legend>Tes motivations</legend>
+  <div class="f" id="w-moti"><label for="moti">Pourquoi veux-tu rejoindre la BAC&nbsp;? <span class="req">*</span></label>
+    <textarea id="moti" maxlength="600" placeholder="Ce qui t’attire dans le travail en civil et en flagrant délit, ce que tu apporteras à l’unité."></textarea>
+    <div class="count" id="c-moti"></div><div class="err">Écris au moins 80 caractères.</div></div>
+  <div class="f" id="w-pref"><span class="lab">Vacation souhaitée <span class="req">*</span></span>
+    <div class="chips" id="pref"></div><div class="err">Choisis une vacation.</div></div>
+</fieldset>
+
+<fieldset>
+  <legend>Tes disponibilités</legend>
+  <div class="f" id="w-dispo"><span class="lab">Coche les créneaux où tu peux patrouiller <span class="req">*</span></span>
+    <div class="gridw"><table class="grid" id="dispo"></table></div>
+    <div class="err">Coche au moins un créneau.</div></div>
+</fieldset>
+
+<fieldset>
+  <legend>Ta situation</legend>
+  <div class="row">
+    <div class="f" id="w-sanction"><span class="lab">Sanction en cours&nbsp;? <span class="req">*</span></span><div class="chips" id="sanction"></div><div class="err">Réponds à cette question.</div></div>
+    <div class="f" id="w-avis"><span class="lab">Avis de ton supérieur&nbsp;? <span class="req">*</span></span><div class="chips" id="avis"></div><div class="err">Réponds à cette question.</div></div>
+  </div>
+  <div class="f" id="w-sdet" hidden><label for="sdet">Précise la sanction</label><input type="text" id="sdet" maxlength="120"></div>
+  <div id="w-eng">
+    <label class="engage"><input type="checkbox" id="e1"><span>J’ai lu le <a href="guide-preparation-candidat-bac.pdf" download>guide de préparation</a> à la formation BAC. <span class="req">*</span></span></label>
+    <label class="engage"><input type="checkbox" id="e2"><span>Je m’engage à respecter le règlement du serveur et les règles de la BAC&nbsp;: armes longues uniquement à 3, casque lourd et gilet toujours. <span class="req">*</span></span></label>
+    <div class="err">Coche les deux engagements.</div>
+  </div>
+</fieldset>
+
+<div class="act">
+  <button type="submit" class="go" id="go">Préparer ma demande</button>
+  <button type="button" class="ghost" id="reset">Tout effacer</button>
+  <span class="saved" id="saved"></span>
+</div>
+</form>
+
+<aside class="side" aria-live="polite">
+  <h2>Ta demande, en direct</h2>
+  <div class="disc"><div class="ava"><img src="bac.png" alt=""></div><div>
+    <div class="who" id="who">Candidat<small id="whosub">dans ton ticket</small></div>
+    <div class="msg" id="prev"></div>
+  </div></div>
+  <div class="meter" id="meter"></div>
+  <div class="done" id="done">
+    <div id="okbox" hidden>
+      <p class="okt">Demande envoyée ✓</p>
+      <p>Elle est arrivée dans le salon des candidatures du Discord. Un formateur BAC te répondra là-bas. En attendant la formation, révise le guide de préparation.</p>
+      <div class="links"><a class="btn dl2" href="guide-preparation-candidat-bac.pdf" download>Télécharger le guide (PDF)</a></div>
+    </div>
+    <div id="errbox" hidden>
+      <p class="errt" id="errt"></p>
+      <div class="links"><button type="button" class="dbtn" id="relogin" hidden>Se reconnecter avec Discord</button></div>
+    </div>
+    <div id="copybox">
+      <p id="copyintro"><b>Ta demande est prête.</b> Copie-la, puis colle-la dans ton ticket « Demande de formation » sur le Discord.</p>
+      <button type="button" class="copy" id="copy">Copier ma demande</button>
+      <textarea id="out" readonly aria-label="Texte de la demande"></textarea>
+      <p class="hint" id="cpmsg"></p>
+      <p class="hint" id="copylogin" hidden>Plus simple : <button type="button" class="linkbtn" id="dlogin2">connecte-toi avec Discord</button> et ta demande partira directement.</p>
+    </div>
+  </div>
+</aside>
+</main>
+<footer>Secours Parisien · GTA RP — site de jeu de rôle, sans lien avec la Police nationale.</footer>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const WORKER=String((window.BAC_CONFIG||{}).WORKER_URL||"").trim().replace(/\/+$/,"");
+const LIVE=/^https:\/\//.test(WORKER);
+const DAYS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const VACS=[["v1","06 h – 14 h","BAC jour, en banalisé"],["v2","14 h – 20 h 50","BAC jour"],["v3","20 h 50 – 05 h","BAC de nuit"]];
+const FORMS=["Formation initiale police","Tir","Conduite","Secourisme","Maintien de l’ordre"];
+const PREFS=["BAC jour","BAC de nuit (BAC 75 N)","Indifférent"];
+const YN=["Non","Oui"];const AVIS=["Favorable","Pas encore demandé","Défavorable"];
+const ERRS={denied:"Connexion annulée sur Discord.",not_member:"Ton compte Discord n’est pas membre du serveur Secours Parisien. Rejoins le serveur, puis reconnecte-toi.",missing_role:"Ton compte n’a pas le rôle requis sur le Discord pour candidater. Demande-le à ton supérieur.",state:"La connexion n’a pas pu être vérifiée. Réessaie.",server:"La connexion à Discord a échoué. Réessaie dans un instant."};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+
+const chips=(el,name,list,type)=>{$(el).innerHTML=list.map((t,i)=>`<label class="chip"><input type="${type}" name="${name}" id="${name}-${i}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("")};
+chips("forms","fo",FORMS,"checkbox");chips("pref","pr",PREFS,"radio");chips("sanction","sa",YN,"radio");chips("avis","av",AVIS,"radio");
+$("dispo").innerHTML=`<thead><tr><th scope="col">Vacation</th>${DAYS.map(d=>`<th scope="col">${d}</th>`).join("")}</tr></thead><tbody>${VACS.map(v=>`<tr><th scope="row">${v[1]}<small>${v[2]}</small></th>${DAYS.map((d,j)=>`<td><label class="cell" title="${d} ${v[1]}"><input type="checkbox" id="d-${v[0]}-${j}" aria-label="${d}, ${v[1]}"><i></i></label></td>`).join("")}</tr>`).join("")}</tbody>`;
+
+const TXT=["nom","discord","grade","unite","rio","entree","exp","moti","sdet"];
+const checked=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+function state(){const s={};TXT.forEach(k=>s[k]=$(k).value);s.fo=checked("fo");s.pr=checked("pr")[0]||"";s.sa=checked("sa")[0]||"";s.av=checked("av")[0]||"";
+  s.d={};VACS.forEach(v=>DAYS.forEach((d,j)=>{if($(`d-${v[0]}-${j}`).checked)s.d[`${v[0]}-${j}`]=1}));s.e1=$("e1").checked;s.e2=$("e2").checked;return s}
+function load(s){if(!s)return;TXT.forEach(k=>{if(typeof s[k]==="string")$(k).value=s[k]});
+  const setR=(n,vals)=>document.querySelectorAll(`input[name="${n}"]`).forEach(i=>i.checked=(vals||[]).includes(i.value));
+  setR("fo",s.fo);setR("pr",[s.pr]);setR("sa",[s.sa]);setR("av",[s.av]);
+  VACS.forEach(v=>DAYS.forEach((d,j)=>{$(`d-${v[0]}-${j}`).checked=!!(s.d&&s.d[`${v[0]}-${j}`])}));$("e1").checked=!!s.e1;$("e2").checked=!!s.e2}
+
+function parseDate(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function frDate(v){const d=parseDate(v);return d?d.toLocaleDateString("fr-FR"):""}
+function seniority(v){const d=parseDate(v);if(!d)return"";const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((t-d)/864e5);if(days<0)return"date à venir";if(days<7)return days<=1?`${days} jour`:`${days} jours`;const w=Math.floor(days/7);return w===1?"1 semaine":`${w} semaines`}
+
+function message(s){const L=[];const v=(x,ph)=>x&&x.trim()?x.trim():ph;
+  L.push("**DEMANDE DE FORMATION — BAC**");
+  L.push(`**Personnage :** ${v(s.nom,"—")}`);
+  L.push(`**Discord :** ${v(s.discord,"—")}`);
+  L.push(`**Grade et unité :** ${v(s.grade,"—")}${s.unite.trim()?" — "+s.unite.trim():""}`);
+  if(s.rio.trim())L.push(`**RIO RP :** ${s.rio.trim()}`);
+  L.push(`**Dans la police depuis :** ${s.entree?frDate(s.entree)+" ("+seniority(s.entree)+")":"—"}`);
+  L.push(`**Formations suivies :** ${s.fo.length?s.fo.join(", "):"aucune"}`);
+  L.push(`**Vacation souhaitée :** ${v(s.pr,"—")}`);
+  const dl=VACS.map(x=>{const ds=DAYS.filter((d,j)=>s.d[`${x[0]}-${j}`]);return ds.length?`- ${x[1]} (${x[2]}) : ${ds.join(", ")}`:null}).filter(Boolean);
+  L.push("**Disponibilités :**");L.push(dl.length?dl.join("\n"):"- —");
+  L.push(`**Sanction en cours :** ${v(s.sa,"—")}${s.sa==="Oui"&&s.sdet.trim()?" — "+s.sdet.trim():""}`);
+  L.push(`**Avis du supérieur :** ${v(s.av,"—")}`);
+  L.push("");L.push("**Expérience :**");L.push(v(s.exp,"—"));
+  L.push("");L.push("**Motivations :**");L.push(v(s.moti,"—"));
+  if(s.e1&&s.e2){L.push("");L.push("J’ai lu le guide de préparation et je m’engage à respecter le règlement du serveur et les règles de la BAC.")}
+  return L.join("\n")}
+
+/* ---- Connexion Discord ---- */
+let sess=null,sent=false,busy=false;
+function decode(tok){try{const b=tok.split(".")[0].replace(/-/g,"+").replace(/_/g,"/");const p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b+"===".slice((b.length+3)%4)),c=>c.charCodeAt(0))));
+  return p&&p.id&&p.exp>Date.now()/1000?Object.assign(p,{token:tok}):null}catch(e){return null}}
+function avatar(p){return p.a?`https://cdn.discordapp.com/avatars/${p.id}/${p.a}.png?size=96`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(p.id)>>22n)%6n)}.png`}
+function dErr(t){$("derr").textContent=t;$("derr").hidden=!t}
+function setSession(p){sess=p;if(p)store.set("bac-session",p.token);else store.del("bac-session");paintSession();render()}
+function paintSession(){if(!LIVE)return;const on=!!sess;
+  $("dcard").classList.toggle("on",on);$("dava").hidden=!on;$("dlogin").hidden=on;$("dlogout").hidden=!on;
+  if(on){$("dava").src=avatar(sess);$("dtitle").textContent=`Connecté : ${sess.n}`;$("dsub").textContent=`@${sess.u}`+(sess.g?" · membre du serveur vérifié":"")+". Ta demande partira directement dans le salon des candidatures.";
+    $("discord").value=sess.u;$("discord").readOnly=true;$("dhint").hidden=false;dErr("")}
+  else{$("dtitle").textContent="Connecte ton compte Discord";$("dsub").textContent="Ta demande partira directement dans le salon des candidatures. Le site lit seulement ton pseudo et vérifie que tu es membre du serveur.";
+    $("discord").readOnly=false;$("dhint").hidden=true}
+  goLabel()}
+function login(){const st=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  store.set("bac-state",st);store.set("bac-candidature",JSON.stringify(state()));location.href=`${WORKER}/login?state=${st}`}
+function readHash(){if(!LIVE||!location.hash)return;const h=new URLSearchParams(location.hash.slice(1));if(!h.has("session")&&!h.has("error"))return;
+  history.replaceState(null,"",location.pathname+location.search);
+  const expect=store.get("bac-state");store.del("bac-state");
+  if(expect&&h.get("state")!==expect){dErr(ERRS.state);return}
+  if(h.get("error")){dErr(ERRS[h.get("error")]||ERRS.server);return}
+  const p=decode(h.get("session")||"");if(!p){dErr(ERRS.server);return}
+  sess=p;store.set("bac-session",p.token)}
+function goLabel(){const b=$("go");b.disabled=sent||busy;b.textContent=busy?"Envoi en cours…":sent?"Demande envoyée ✓":LIVE&&sess?"Envoyer ma demande":"Préparer ma demande"}
+
+/* ---- Rendu ---- */
+function render(){const s=state();const m=message(s);
+  $("prev").innerHTML=esc(m).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/—(?=\n|$)/g,'<span class="empty">—</span>');
+  $("who").firstChild.textContent=(sess&&sess.n)||s.discord.trim()||"Candidat";
+  $("age").textContent=s.entree?`Ancienneté : ${seniority(s.entree)}`:"";
+  $("c-exp").textContent=`${s.exp.length} / 500`;$("c-moti").textContent=`${s.moti.length} / 600`;
+  const n=m.length,me=$("meter");me.textContent=`${n} / 2 000 caractères (limite d’un message Discord)`;me.classList.toggle("over",n>2000);me.hidden=LIVE&&!!sess;
+  $("w-sdet").hidden=s.sa!=="Oui";if(!sent)$("done").classList.remove("on");return s}
+
+let timer;function save(s){clearTimeout(timer);timer=setTimeout(()=>{store.set("bac-candidature",JSON.stringify(s));$("saved").textContent="Brouillon enregistré sur cet appareil."},400)}
+function update(){const s=render();save(s);for(const id of ["w-nom","w-discord","w-grade","w-unite","w-entree","w-exp","w-moti","w-pref","w-dispo","w-sanction","w-avis","w-eng"])$(id).classList.remove("bad")}
+
+function validate(s){const bad=[];const need=(id,ok)=>{if(!ok)bad.push(id)};
+  need("w-nom",s.nom.trim());need("w-discord",s.discord.trim());need("w-grade",s.grade);need("w-unite",s.unite.trim());need("w-entree",parseDate(s.entree));
+  need("w-exp",s.exp.trim().length>=20);need("w-moti",s.moti.trim().length>=80);need("w-pref",s.pr);need("w-dispo",Object.keys(s.d).length);
+  need("w-sanction",s.sa);need("w-avis",s.av);need("w-eng",s.e1&&s.e2);
+  bad.forEach(id=>$(id).classList.add("bad"));return bad}
+
+function showDone(kind,msg,relogin){const s=state(),m=message(s);
+  $("okbox").hidden=kind!=="ok";$("errbox").hidden=kind!=="err";$("copybox").hidden=kind==="ok";
+  $("done").classList.toggle("ok",kind==="ok");
+  if(kind==="err"){$("errt").textContent=msg;$("relogin").hidden=!relogin;
+    $("copyintro").innerHTML="En attendant, tu peux <b>copier ta demande</b> et la coller dans un ticket « Demande de formation »."}
+  else $("copyintro").innerHTML="<b>Ta demande est prête.</b> Copie-la, puis colle-la dans ton ticket « Demande de formation » sur le Discord.";
+  $("copylogin").hidden=!(LIVE&&!sess&&kind==="copy");
+  $("out").value=m;$("cpmsg").textContent=m.length>2000&&kind!=="ok"?"Attention : ta demande dépasse 2 000 caractères, Discord la refusera. Raccourcis ton expérience ou tes motivations.":"";
+  $("done").classList.add("on");$("done").scrollIntoView({behavior:"smooth",block:"nearest"})}
+
+async function send(s){busy=true;goLabel();
+  try{const r=await fetch(`${WORKER}/submit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:sess.token,form:s})});
+    let j={};try{j=await r.json()}catch(e){}
+    if(r.ok&&j.ok){sent=true;store.set("bac-sent",String(Date.now()));showDone("ok")}
+    else if(r.status===401){sess=null;store.del("bac-session");paintSession();showDone("err",j.error||"Ta connexion Discord a expiré. Reconnecte-toi.",true)}
+    else showDone("err",j.error||`L’envoi a échoué (erreur ${r.status}).`,false)}
+  catch(e){showDone("err","Impossible de joindre le serveur d’envoi. Vérifie ta connexion.",false)}
+  finally{busy=false;goLabel()}}
+
+$("frm").addEventListener("input",update);$("frm").addEventListener("change",update);
+$("frm").addEventListener("submit",e=>{e.preventDefault();if(busy||sent)return;const s=render();const bad=validate(s);
+  if(bad.length){$(bad[0]).scrollIntoView({behavior:"smooth",block:"center"});const f=$(bad[0]).querySelector("input,select,textarea");if(f)f.focus({preventScroll:true});return}
+  if(LIVE&&sess)send(s);else showDone("copy")});
+$("copy").addEventListener("click",async()=>{const t=$("out").value;try{await navigator.clipboard.writeText(t);$("cpmsg").textContent="Copié. Colle-le dans ton ticket avec Ctrl+V (ou appui long sur téléphone)."}catch(e){$("out").focus();$("out").select();$("cpmsg").textContent="La copie automatique est bloquée ici : le texte est sélectionné, fais Ctrl+C (ou Copier sur téléphone)."}});
+$("reset").addEventListener("click",()=>{if($("reset").dataset.sure!=="1"){$("reset").dataset.sure="1";$("reset").textContent="Confirmer l’effacement";setTimeout(()=>{$("reset").dataset.sure="";$("reset").textContent="Tout effacer"},4000);return}
+  $("reset").dataset.sure="";$("reset").textContent="Tout effacer";$("frm").reset();store.del("bac-candidature");$("saved").textContent="";sent=false;if(sess)$("discord").value=sess.u;goLabel();update()});
+for(const id of ["dlogin","dlogin2","relogin"])$(id).addEventListener("click",login);
+$("dlogout").addEventListener("click",()=>setSession(null));
+
+/* ---- Démarrage ---- */
+if(LIVE){$("dcard").hidden=false;$("whosub").textContent="sur le Discord";
+  $("steps").innerHTML="<li><b>1</b>Connecte ton Discord</li><li><b>2</b>Remplis</li><li><b>3</b>Envoie</li>";
+  $("rpline").textContent="Formulaire de jeu de rôle (GTA RP). Ta demande est envoyée dans le salon des candidatures du Discord.";
+  const t=store.get("bac-session");if(t){sess=decode(t);if(!sess)store.del("bac-session")}
+  readHash()}
+let draft=null;try{draft=JSON.parse(store.get("bac-candidature")||"null")}catch(e){}
+load(draft);paintSession();render();if(draft)$("saved").textContent="Brouillon repris.";
+}
+</script>
+</body>
+</html>
