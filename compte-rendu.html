@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte rendu d'intervention BAC</title>
+<link rel="icon" href="bac.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a1222);--card:light-dark(#fff,#121c31);--ink:light-dark(#0f1a2e,#e7ecf5);--mute:light-dark(#5a677d,#9aa7bd);--line:light-dark(#d6dce6,#26324a);--navy:#0b1f3f;--blue:light-dark(#1b5fb0,#6aa6ef);--red:light-dark(#c8102e,#ff6b7d);--field:light-dark(#fff,#0d1628)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 24px;position:relative}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1b3d8f 33.3%,#fff 33.3%,#fff 66.6%,#c8102e 66.6%)}
+.top .in{max-width:1100px;margin:0 auto;display:flex;gap:18px;align-items:center}
+.top img{width:clamp(60px,8vw,84px);height:auto}
+.top h1{font:400 clamp(30px,4.6vw,46px)/1.05 Anton,Impact,sans-serif;margin:0}
+.top p{margin:6px 0 0;color:#b9cbe6}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 40px;display:grid;gap:18px}
+fieldset{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 20px 20px}
+legend{font:400 21px/1 Anton,Impact,sans-serif;padding:0 8px;margin-left:-8px}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font:600 14px "Fira Sans";margin-right:8px;vertical-align:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.f{display:grid;gap:5px;margin-top:10px;align-content:start}
+label,.lab{font-weight:600;font-size:14.5px}
+.hint{font-size:13px;color:var(--mute)}
+input,select,textarea{font:16px "Fira Sans",sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);border-color:var(--blue)}
+.crew,.tl{display:grid;gap:8px;margin-top:10px}
+.crew .r{display:grid;grid-template-columns:1.4fr 1fr .8fr 1fr 40px;gap:8px}
+.tl .r{display:grid;grid-template-columns:110px 1fr 40px;gap:8px}
+@media(max-width:700px){.crew .r{grid-template-columns:1fr 1fr}.crew .r .del{grid-column:2;justify-self:end}}
+.del{min-height:44px;width:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:18px}
+.add{margin-top:8px;background:transparent;border:1.5px dashed var(--line);color:var(--blue);font:600 15px "Fira Sans";border-radius:10px;min-height:42px;padding:0 16px;cursor:pointer;justify-self:start}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn label{position:relative}.yn input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.yn span{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--field);font-weight:500;cursor:pointer}
+.yn input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.warn{margin-top:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));padding:10px 14px;border-radius:8px;font-weight:500}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button.b{font:600 16px "Fira Sans";min-height:48px;padding:0 22px;border-radius:12px;border:0;cursor:pointer}
+.go{background:var(--red);color:#fff}.nav{background:var(--navy);color:#fff}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)!important}
+.out{display:grid;gap:12px}
+.part{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px}
+.part h3{margin:0 0 8px;font:600 15px "Fira Sans";display:flex;justify-content:space-between;align-items:center;gap:10px}
+.part textarea{min-height:160px;font:13px/1.45 ui-monospace,Menlo,monospace}
+.saved{font-size:13px;color:var(--mute)}
+footer{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 30px;font-size:13px;color:var(--mute)}
+/* Impression / PDF */
+#print{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;color:#111}
+ .top,.wrap,footer{display:none}
+ #print{display:block;font:10.5pt/1.45 "Fira Sans",sans-serif;color:#111}
+ #print .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #0b1f3f;padding-bottom:8px;margin-bottom:10px}
+ #print .ph img{width:54px}
+ #print h1{font:400 20pt/1 Anton,sans-serif;margin:0;color:#0b1f3f}
+ #print h2{font:700 11pt "Fira Sans";color:#0b1f3f;border-left:4px solid #c8102e;border-bottom:1px solid #c9d1dd;padding:2px 8px;margin:12px 0 5px;break-after:avoid}
+ #print table{width:100%;border-collapse:collapse}
+ #print td,#print th{border:1px solid #c9d1dd;padding:4px 7px;vertical-align:top;text-align:left}
+ #print th{background:#eef2f7;width:30%}
+ #print p{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ #print .sig{display:flex;gap:20px;margin-top:18px}
+ #print .sig div{flex:1;border:1px solid #c9d1dd;height:70px;padding:5px 8px;font-size:9pt;color:#555}
+ #print .rp{margin-top:14px;font-size:8pt;color:#777;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="bac.png" alt=""><div>
+<h1>Compte rendu d'intervention</h1>
+<p>Brigade Anti-Criminalité de Paris · à remplir par l'équipage, ensemble, après l'intervention.</p></div></div></header>
+
+<main class="wrap">
+<form id="frm" novalidate>
+<div style="display:grid;gap:18px">
+
+<fieldset><legend><b>1</b>Cadre</legend>
+ <div class="row">
+  <div class="f"><label for="date">Date</label><input type="date" id="date"></div>
+  <div class="f"><label for="hd">Heure de début</label><input type="time" id="hd"></div>
+  <div class="f"><label for="hf">Heure de fin</label><input type="time" id="hf"></div>
+ </div>
+ <div class="row">
+  <div class="f"><label for="vac">Vacation</label><select id="vac"><option value="">Choisir…</option><option>BAC jour 06 h – 14 h (banalisé)</option><option>BAC jour 14 h – 20 h 50</option><option>BAC 75 N (nuit) 20 h 50 – 05 h</option></select></div>
+  <div class="f"><label for="ind">Indicatif</label><select id="ind"><option value="">Choisir…</option><option>BAC Alpha</option><option>BAC Bravo</option><option>BAC Charlie</option><option>BAC Delta</option><option>52-ALPHA-11</option><option>52-ALPHA-12</option><option>52-ALPHA-13</option><option>52-ALPHA-14</option></select></div>
+  <div class="f"><label for="veh">Véhicule</label><input type="text" id="veh" placeholder="Ex. : Peugeot 5008 banalisée"></div>
+ </div>
+ <div class="f"><label for="lieu">Lieu de l'intervention</label><input type="text" id="lieu" placeholder="Adresse, rue, secteur"></div>
+</fieldset>
+
+<fieldset><legend><b>2</b>Équipage</legend>
+ <div class="hint">Nom, grade, RIO et rôle de chaque effectif présent.</div>
+ <div class="crew" id="crew"></div>
+ <button type="button" class="add" id="addcrew">+ Ajouter un effectif</button>
+ <div class="warn" id="stagwarn" hidden>Un stagiaire est présent sans formateur BAC : depuis la note du 8 décembre 2026, un stagiaire ne sort qu'avec un formateur BAC habilité.</div>
+</fieldset>
+
+<fieldset><legend><b>3</b>Origine de l'intervention</legend>
+ <div class="row">
+  <div class="f"><label for="ori">Origine</label><select id="ori"><option value="">Choisir…</option><option>Appel CIC75</option><option>Initiative de l'équipage (flagrant délit)</option><option>Demande de renfort</option><option>Autre</option></select></div>
+  <div class="f"><label for="motif">Motif</label><input type="text" id="motif" placeholder="Ex. : vol avec violence, rixe, refus d'obtempérer"></div>
+ </div>
+</fieldset>
+
+<fieldset><legend><b>4</b>Déroulé chronologique</legend>
+ <div class="hint">Une ligne par étape, dans l'ordre, avec l'heure. Restez factuels.</div>
+ <div class="tl" id="tl"></div>
+ <button type="button" class="add" id="addtl">+ Ajouter une étape</button>
+</fieldset>
+
+<fieldset><legend><b>5</b>Usage de la force ou des armes</legend>
+ <div class="yn" id="force"></div>
+ <div id="forcebox" hidden>
+  <div class="row">
+   <div class="f"><label for="fcadre">Cadre légal</label><select id="fcadre"><option value="">Choisir…</option><option>Légitime défense (art. 122-5 du Code pénal)</option><option>Art. L. 435-1 du Code de la sécurité intérieure</option><option>Interpellation : force strictement nécessaire (art. 73 et 803 du CPP)</option><option>Autre</option></select></div>
+   <div class="f"><label for="fmoy">Moyens utilisés</label><input type="text" id="fmoy" placeholder="Ex. : technique d'intervention, menottes, arme"></div>
+  </div>
+  <div class="f"><label for="fdet">Qui, quand, pourquoi</label><textarea id="fdet"></textarea></div>
+ </div>
+</fieldset>
+
+<fieldset><legend><b>6</b>Blessés et secours</legend>
+ <div class="yn" id="bl"></div>
+ <div id="blbox" hidden>
+  <div class="f"><span class="lab">Secours engagés</span><div class="yn" id="sec"></div></div>
+  <div class="f"><label for="bdet">Personnes blessées et état</label><textarea id="bdet" placeholder="Effectifs, tiers, mis en cause : identité, blessures, prise en charge"></textarea></div>
+ </div>
+</fieldset>
+
+<fieldset><legend><b>7</b>Interpellations et saisies</legend>
+ <div class="row">
+  <div class="f"><label for="nint">Personnes interpellées</label><input type="number" id="nint" min="0" value="0"></div>
+ </div>
+ <div class="f"><label for="idet">Identité et motif des interpellations</label><textarea id="idet"></textarea></div>
+ <div class="f"><label for="sais">Objets saisis</label><textarea id="sais" style="min-height:70px"></textarea></div>
+</fieldset>
+
+<fieldset><legend><b>8</b>Suites</legend>
+ <div class="row">
+  <div class="f"><label for="opj">OPJ avisé</label><input type="text" id="opj" placeholder="Nom de l'OPJ, ou « non »"></div>
+  <div class="f"><label for="gav">Garde à vue</label><select id="gav"><option value="">Choisir…</option><option>Oui</option><option>Non</option><option>Sans objet</option></select></div>
+ </div>
+ <div class="f"><label for="deg">Dégâts matériels</label><textarea id="deg" style="min-height:70px" placeholder="Véhicules, matériel, biens"></textarea></div>
+</fieldset>
+
+<fieldset><legend><b>9</b>Observations</legend>
+ <div class="f"><label for="obs">Difficultés rencontrées, points à améliorer</label><textarea id="obs"></textarea></div>
+</fieldset>
+
+<div class="act">
+ <button type="submit" class="b go">Générer le compte rendu</button>
+ <button type="button" class="b nav" id="pdf">Enregistrer en PDF</button>
+ <button type="button" class="b ghost" id="reset">Tout effacer</button>
+ <span class="saved" id="saved"></span>
+</div>
+</div>
+</form>
+
+<section class="out" id="out" hidden aria-live="polite">
+ <div class="hint">Copiez chaque partie et collez-la dans le salon demandé. Discord limite un message à 2 000 caractères : le compte rendu est découpé si besoin.</div>
+ <div id="parts" class="out"></div>
+</section>
+</main>
+<footer>Secours Parisien · GTA RP — document de jeu de rôle, sans valeur officielle.</footer>
+<div id="print"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROLES=["Chef de bord","Conducteur","Équipier","Formateur BAC","Stagiaire"];
+const GRADES=["Gardien de la paix stagiaire","Gardien de la paix","Brigadier","Brigadier-chef","Major","Lieutenant","Capitaine","Commandant"];
+const KEY="bac-compte-rendu";
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const yn=(el,name,opts)=>{$(el).innerHTML=opts.map(o=>`<label><input type="${name==="sec"?"checkbox":"radio"}" name="${name}" value="${o}"><span>${o}</span></label>`).join("")};
+yn("force","force",["Non","Oui"]);yn("bl","bl",["Non","Oui"]);yn("sec","sec",["Pompiers","Protection civile","SAMU"]);
+function crewRow(d={}){const r=document.createElement("div");r.className="r";
+ r.innerHTML=`<input type="text" class="cn" placeholder="Nom et prénom" maxlength="50"><select class="cg"><option value="">Grade…</option>${GRADES.map(g=>`<option>${g}</option>`).join("")}</select><input type="text" class="cr" placeholder="RIO" maxlength="12"><select class="co"><option value="">Rôle…</option>${ROLES.map(g=>`<option>${g}</option>`).join("")}</select><button type="button" class="del" aria-label="Retirer">×</button>`;
+ r.querySelector(".cn").value=d.n||"";r.querySelector(".cg").value=d.g||"";r.querySelector(".cr").value=d.r||"";r.querySelector(".co").value=d.o||"";
+ r.querySelector(".del").onclick=()=>{r.remove();update()};$("crew").append(r)}
+function tlRow(d={}){const r=document.createElement("div");r.className="r";
+ r.innerHTML=`<input type="time" class="th"><input type="text" class="tt" placeholder="Ce qui s'est passé, ce que l'équipage a fait"><button type="button" class="del" aria-label="Retirer">×</button>`;
+ r.querySelector(".th").value=d.h||"";r.querySelector(".tt").value=d.t||"";
+ r.querySelector(".del").onclick=()=>{r.remove();update()};$("tl").append(r)}
+$("addcrew").onclick=()=>{crewRow();update()};$("addtl").onclick=()=>{tlRow();update()};
+const F=["date","hd","hf","vac","ind","veh","lieu","ori","motif","fcadre","fmoy","fdet","bdet","nint","idet","sais","opj","gav","deg","obs"];
+const pick=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+function state(){const s={};F.forEach(k=>s[k]=$(k).value);
+ s.crew=[...$("crew").children].map(r=>({n:r.querySelector(".cn").value,g:r.querySelector(".cg").value,r:r.querySelector(".cr").value,o:r.querySelector(".co").value}));
+ s.tl=[...$("tl").children].map(r=>({h:r.querySelector(".th").value,t:r.querySelector(".tt").value}));
+ s.force=pick("force")[0]||"";s.bl=pick("bl")[0]||"";s.sec=pick("sec");return s}
+function load(s){F.forEach(k=>{if(s&&typeof s[k]==="string")$(k).value=s[k]});
+ $("crew").innerHTML="";((s&&s.crew&&s.crew.length)?s.crew:[{o:"Chef de bord"},{o:"Conducteur"},{o:"Équipier"}]).forEach(crewRow);
+ $("tl").innerHTML="";((s&&s.tl&&s.tl.length)?s.tl:[{},{},{}]).forEach(tlRow);
+ const set=(n,v)=>document.querySelectorAll(`input[name="${n}"]`).forEach(i=>i.checked=[].concat(v||[]).includes(i.value));
+ if(s){set("force",s.force);set("bl",s.bl);set("sec",s.sec)}}
+const fd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?`${m[3]}/${m[2]}/${m[1]}`:"—"};
+const v=x=>(x||"").trim()||"—";
+function sections(s){const crew=s.crew.filter(c=>c.n.trim());const tl=s.tl.filter(t=>t.t.trim());
+ return [
+ ["1. Cadre",[`Date : ${fd(s.date)} · de ${s.hd||"—"} à ${s.hf||"—"}`,`Vacation : ${v(s.vac)}`,`Indicatif : ${v(s.ind)} · Véhicule : ${v(s.veh)}`,`Lieu : ${v(s.lieu)}`]],
+ ["2. Équipage",crew.length?crew.map(c=>`- ${c.n.trim()}${c.g?", "+c.g:""}${c.r.trim()?" (RIO "+c.r.trim()+")":""} : ${c.o||"rôle non précisé"}`):["—"]],
+ ["3. Origine",[`${v(s.ori)}${s.motif.trim()?" — "+s.motif.trim():""}`]],
+ ["4. Déroulé",tl.length?tl.map(t=>`- ${t.h||"--:--"} : ${t.t.trim()}`):["—"]],
+ ["5. Usage de la force ou des armes",s.force==="Oui"?[`Oui — ${v(s.fcadre)}`,`Moyens : ${v(s.fmoy)}`,v(s.fdet)]:[v(s.force)]],
+ ["6. Blessés et secours",s.bl==="Oui"?[`Oui — secours : ${s.sec.length?s.sec.join(", "):"aucun"}`,v(s.bdet)]:[v(s.bl)]],
+ ["7. Interpellations et saisies",[`Personnes interpellées : ${s.nint||0}`,...(s.idet.trim()?[s.idet.trim()]:[]),`Saisies : ${v(s.sais)}`]],
+ ["8. Suites",[`OPJ avisé : ${v(s.opj)} · Garde à vue : ${v(s.gav)}`,`Dégâts matériels : ${v(s.deg)}`]],
+ ["9. Observations",[v(s.obs)]]]}
+function discordParts(s){const head=`**COMPTE RENDU D'INTERVENTION — BAC**\n${v(s.ind)} · ${fd(s.date)} · ${v(s.lieu)}`;
+ const blocks=sections(s).map(([t,l])=>`**${t}**\n${l.join("\n")}`);
+ const parts=[];let cur=head;
+ for(const b of blocks){ if((cur+"\n\n"+b).length>1900){parts.push(cur);cur=b.length>1900?b.slice(0,1900):b} else cur+="\n\n"+b }
+ parts.push(cur);
+ return parts.length>1?parts.map((p,i)=>p+`\n\n*Partie ${i+1}/${parts.length}*`):parts}
+function printHTML(s){const sec=sections(s);
+ return `<div class="ph"><img src="bac.png" alt=""><div><h1>Compte rendu d'intervention — BAC</h1><div>${esc(v(s.ind))} · ${esc(fd(s.date))} · ${esc(v(s.vac))}</div></div></div>`+
+ sec.map(([t,l])=>`<h2>${esc(t)}</h2>`+l.map(x=>`<p>${esc(x)}</p>`).join("")).join("")+
+ `<div class="sig"><div>Rédigé par l'équipage (noms et signatures)</div><div>Visa du responsable BAC</div></div><div class="rp">Secours Parisien · GTA RP — document de jeu de rôle, sans valeur officielle.</div>`}
+function update(){const s=state();$("forcebox").hidden=s.force!=="Oui";$("blbox").hidden=s.bl!=="Oui";
+ const roles=s.crew.map(c=>c.o);$("stagwarn").hidden=!(roles.includes("Stagiaire")&&!roles.includes("Formateur BAC"));
+ $("print").innerHTML=printHTML(s);
+ clearTimeout(update.t);update.t=setTimeout(()=>{store.set(KEY,JSON.stringify(s));$("saved").textContent="Brouillon enregistré sur cet appareil."},400)}
+$("frm").addEventListener("input",update);$("frm").addEventListener("change",update);
+$("frm").addEventListener("submit",e=>{e.preventDefault();const s=state();const ps=discordParts(s);
+ $("parts").innerHTML=ps.map((p,i)=>`<div class="part"><h3>${ps.length>1?`Message ${i+1} sur ${ps.length}`:"Message Discord"}<button type="button" class="b nav" data-i="${i}" style="min-height:38px;padding:0 14px;font-size:14px">Copier</button></h3><textarea readonly>${esc(p)}</textarea></div>`).join("");
+ $("parts").querySelectorAll("button").forEach(b=>b.onclick=async()=>{const t=ps[b.dataset.i];try{await navigator.clipboard.writeText(t);b.textContent="Copié ✓"}catch(err){const ta=b.closest(".part").querySelector("textarea");ta.focus();ta.select();b.textContent="Ctrl+C"}});
+ $("out").hidden=false;$("out").scrollIntoView({behavior:"smooth",block:"start"})});
+$("pdf").onclick=()=>{update();window.print()};
+$("reset").onclick=()=>{if($("reset").dataset.sure!=="1"){$("reset").dataset.sure="1";$("reset").textContent="Confirmer l'effacement";setTimeout(()=>{$("reset").dataset.sure="";$("reset").textContent="Tout effacer"},4000);return}
+ $("reset").dataset.sure="";$("reset").textContent="Tout effacer";store.del(KEY);$("frm").reset();load(null);$("out").hidden=true;$("saved").textContent="";update()};
+let d=null;try{d=JSON.parse(store.get(KEY)||"null")}catch(e){}
+load(d);if(!d)$("date").value=new Date().toISOString().slice(0,10);update();if(d)$("saved").textContent="Brouillon repris.";
+}
+</script>
+</body>
+</html>
